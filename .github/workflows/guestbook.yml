@@ -1,0 +1,71 @@
+name: Guestbook
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: profile-images
+  cancel-in-progress: false
+
+jobs:
+  sign:
+    if: startsWith(github.event.issue.title, 'guestbook')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install font tools
+        run: pip install fonttools brotli
+
+      - name: Add the visitor to the board
+        id: sign
+        run: node scripts/profile/guestbook.mjs
+        env:
+          LOGIN: ${{ github.event.issue.user.login }}
+          USER_ID: ${{ github.event.issue.user.id }}
+          USER_TYPE: ${{ github.event.issue.user.type }}
+
+      - name: Rebuild the guestbook image
+        if: steps.sign.outputs.status == 'added'
+        run: node scripts/profile/build.mjs --only guestbook
+
+      - name: Commit changes
+        if: steps.sign.outputs.status == 'added'
+        env:
+          LOGIN: ${{ github.event.issue.user.login }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets scripts/profile/data
+          git commit -m "chore: add $LOGIN to the guestbook"
+          git pull --rebase
+          git push
+
+      - name: Reply and close the issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATUS: ${{ steps.sign.outputs.status }}
+          LOGIN: ${{ github.event.issue.user.login }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          case "$STATUS" in
+            added) body="Thanks for signing, @$LOGIN! 🎮 Your name is now on the guestbook board in my profile README (it can take a minute to show up). If you want a challenge, try to beat the Top 5 in Byte Run: https://hub.mateusmelo.workers.dev/" ;;
+            already) body="Hey @$LOGIN, you are already on the guestbook board. Thanks for coming back! 👾" ;;
+            *) body="Thanks for stopping by! This issue was closed automatically." ;;
+          esac
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "$body"
+          gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" --reason completed
