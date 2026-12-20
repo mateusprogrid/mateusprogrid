@@ -1,13 +1,11 @@
-name: generate snake animation
+name: Generate snake animation
 
 on:
   schedule:
-    # Executa todo dia às 09:00 (horário de Brasília → 12:00 UTC)
     - cron: "0 12 * * *"
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
 
 permissions:
   contents: write
@@ -16,20 +14,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Generate Snake SVG
+      - name: Generate the snake
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: mateusprogrid
           outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+            dist/github-contribution-grid-snake.svg?color_snake=#b9781a&color_dots=#ebedf0,#cfe3fb,#8dbdf2,#4f8fdc,#1f56c2
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#ffd166&color_dots=#15233b,#1f4f8a,#2f6fe4,#5aa7ff,#8dd8ff
 
-      - name: Push generated files
+      - name: Publish to the output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output
