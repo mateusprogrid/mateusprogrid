@@ -1,172 +1,176 @@
+<a id="top"></a>
+
+<a href="https://hub.mateusmelo.workers.dev/">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/header-mobile.svg">
+    <img src="./assets/header.svg" width="100%" alt="Mateus Melo. Software Developer and Tech Entrepreneur. Building technology, digital products and businesses.">
+  </picture>
+</a>
+
 <p align="center">
-  <a href="https://github.com/DenverCoder1/readme-typing-svg">
-    <img
-      src="https://readme-typing-svg.demolab.com?font=Zen+Dots&amp;size=37&amp;duration=2700&amp;pause=1000&amp;color=16E6FF&amp;background=011356&amp;center=true&amp;vCenter=true&amp;width=1000&amp;height=100&amp;lines=Hey+%F0%9F%91%8B%F0%9F%8F%BB+I%27m+Mateus+Melo.;Glad+to+have+you+here%21;My+Instagram+%40mateusmelo.__;Follow+me+there%21+%F0%9F%93%B2"
-      alt="Typing SVG introducing Mateus Melo"
-    />
-  </a>
+  <a href="https://hub.mateusmelo.workers.dev/#inicio"><img src="./assets/button-play.svg" height="46" alt="Play Byte Run"></a>
+  <a href="https://hub.mateusmelo.workers.dev/"><img src="./assets/button-portfolio.svg" height="46" alt="Portfolio"></a>
+  <a href="https://www.linkedin.com/in/mateus-melo-746818364/"><img src="./assets/button-linkedin.svg" height="46" alt="LinkedIn"></a>
+  <a href="mailto:mateusmelo.info@gmail.com"><img src="./assets/button-email.svg" height="46" alt="Email"></a>
+  <a href="https://www.instagram.com/mateusmelo.__/"><img src="./assets/button-instagram.svg" height="46" alt="Instagram"></a>
+  <a href="https://wa.me/5511993646970"><img src="./assets/button-whatsapp.svg" height="46" alt="WhatsApp"></a>
 </p>
 
 <p align="center">
-  <a href="https://hub.mateusmelo.workers.dev/">
-    <img src="https://img.shields.io/badge/PORTFOLIO-011356?style=flat-square&amp;logo=googlechrome&amp;logoColor=16E6FF" alt="Portfolio" />
-  </a>
-  <a href="https://www.linkedin.com/in/mateus-melo-746818364/">
-    <img src="https://img.shields.io/badge/LINKEDIN-011356?style=flat-square&amp;logo=linkedin&amp;logoColor=16E6FF" alt="LinkedIn" />
-  </a>
-  <a href="https://www.instagram.com/mateusmelo.__/">
-    <img src="https://img.shields.io/badge/INSTAGRAM-011356?style=flat-square&amp;logo=instagram&amp;logoColor=16E6FF" alt="Instagram" />
-  </a>
-  <a href="mailto:mateusmelo.info@gmail.com">
-    <img src="https://img.shields.io/badge/EMAIL-011356?style=flat-square&amp;logo=gmail&amp;logoColor=16E6FF" alt="Email" />
-  </a>
-  <a href="https://wa.me/5511993646970">
-    <img src="https://img.shields.io/badge/WHATSAPP-011356?style=flat-square&amp;logo=whatsapp&amp;logoColor=16E6FF" alt="WhatsApp" />
-  </a>
+  <a href="#about"><img src="./assets/menu-about.svg" height="32" alt="About"></a>
+  <a href="#projects"><img src="./assets/menu-projects.svg" height="32" alt="Projects"></a>
+  <a href="#arcade"><img src="./assets/menu-arcade.svg" height="32" alt="Arcade"></a>
+  <a href="#stack"><img src="./assets/menu-stack.svg" height="32" alt="Stack"></a>
+  <a href="#stats"><img src="./assets/menu-stats.svg" height="32" alt="Stats"></a>
+  <a href="#guestbook"><img src="./assets/menu-guestbook.svg" height="32" alt="Guestbook"></a>
 </p>
 
----
+<a id="about"></a>
 
-## 👨🏻‍💻 About Me
+<img src="./assets/title-about.svg" height="42" alt="About me">
 
-<img
-  align="right"
-  width="35%"
-  src="https://github.com/user-attachments/assets/672ba84c-dcd6-4f4f-886e-0bf2a1b300b8"
-  alt="Animated illustration of software development"
-/>
+<img align="right" width="34%" src="https://github.com/user-attachments/assets/672ba84c-dcd6-4f4f-886e-0bf2a1b300b8" alt="Pixel art city at night">
 
-I'm a **Software Developer & Tech Entrepreneur** based in São Paulo, Brazil. I build applications, automate workflows and connect systems through APIs.
+I'm a software developer and tech entrepreneur from São Paulo, Brazil. I build applications, automations and integrations that solve practical business problems. Today I develop them at Colgate-Palmolive with Python, JavaScript, TypeScript and APIs.
 
-I ran an e-commerce business where I integrated marketplaces, ERP systems and payment services. Today, I develop applications and automations at [Colgate-Palmolive](https://www.colgatepalmolive.com.br/) using Python, JavaScript and TypeScript.
+- 🔭 Building **Job Discovery**, which turns real job postings into a study plan
+- 🤖 Exploring LLMs, AI agents and RAG
+- 🎓 Systems Analysis and Development at USCS, expected July 2027
+- 🌎 Portuguese, English and Spanish
 
-- 💻 Explore my [projects and case studies](https://hub.mateusmelo.workers.dev/) or browse the [ÁreaPro source code](https://github.com/mateusprogrid/area-pro).
-- 🤖 Exploring LLMs, AI agents and retrieval-augmented generation (RAG)
-- 🎓 Studying Systems Analysis and Development at USCS (expected July 2027)
+<br clear="right">
 
-<br clear="right" />
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/dialog-mobile.svg">
+  <img src="./assets/dialog.svg" width="100%" alt="Byte asks: want to know more about Mateus? Pick a question below.">
+</picture>
 
----
+<details>
+<summary><b>🛒 How did you get into tech?</b></summary>
+<br>
 
-## 🧠 Skills & Technologies
+Through my own business. From 2024 to 2025 I ran the multichannel e-commerce of BrasMelo Multicoisas, and I integrated the marketplaces with the ERP so orders and stock stayed in sync. That is where I started building software.
 
-### Languages
+</details>
+
+<details>
+<summary><b>💼 What do you build at work?</b></summary>
+<br>
+
+I work with manufacturing systems at Colgate-Palmolive: internal applications, automations and data tools. A few of them:
+
+- **SAP2Sheets Automation**: extracts and classifies SAP data into spreadsheet reports (Python, SAP GUI Scripting, scikit-learn)
+- **Print Analytics Brazil**: turns printing activity into indicators and dashboards (React, Apache ECharts, Apps Script)
+- **FP&R Smart Factory Portal**: centralizes Smart Factory documentation and action plans (React)
+- **Augmentir Access Automator**: automates access checks in spreadsheet workflows (Python, Selenium, OpenPyXL)
+
+The code is internal, so the details are on my [portfolio](https://hub.mateusmelo.workers.dev/#professional-projects).
+
+</details>
+
+<details>
+<summary><b>🔭 What is Job Discovery?</b></summary>
+<br>
+
+A career intelligence platform I'm building. It turns the requirements of real job postings into professional development insights, using data engineering and generative AI. The stack is Python, React, TypeScript, PostgreSQL and Gemini. It is still in development and the code is not public yet, but the case study is on my [portfolio](https://hub.mateusmelo.workers.dev/).
+
+</details>
+
+<details>
+<summary><b>🎮 Did you really make games?</b></summary>
+<br>
+
+Yes, three of them, all playable in the browser:
+
+- **Byte Run**: the runner on my portfolio, with a global ranking every season. [Play it](https://hub.mateusmelo.workers.dev/#inicio)
+- **PEX Meteors**: an arcade shooter with 14 levels, built with the Canvas API. [Repository](https://github.com/mateusprogrid/pex-meteors-project-game)
+- **Medieval Runner**: an endless runner with jump physics and animated sprites. [Play it](https://mateusprogrid.github.io/medieval-runner/)
+
+</details>
+
+<details>
+<summary><b>📬 How can we work together?</b></summary>
+<br>
+
+I'm open to professional connections, technology conversations and new opportunities. The quickest way to reach me is [LinkedIn](https://www.linkedin.com/in/mateus-melo-746818364/) or [email](mailto:mateusmelo.info@gmail.com).
+
+</details>
+
+<a id="projects"></a>
+
+<img src="./assets/title-projects.svg" height="42" alt="Featured projects">
 
 <p align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=js,ts,python,java,c,cpp,cs&amp;theme=dark&amp;perline=7" alt="JavaScript, TypeScript, Python, Java, C, C++ and C#" />
-  </a>
+  <a href="https://github.com/mateusprogrid/area-pro"><img src="./assets/project-area-pro.svg" width="410" alt="ÁreaPro: Flutter app that turns measurements into material quantities and renovation cost estimates"></a>
+  <a href="https://hub.mateusmelo.workers.dev/"><img src="./assets/project-job-discovery.svg" width="410" alt="Job Discovery: compares requirements from real job postings to decide what to study next"></a>
+  <a href="https://github.com/mateusprogrid/pex-meteors-project-game"><img src="./assets/project-pex-meteors.svg" width="410" alt="PEX Meteors: arcade shooter built with the Canvas API"></a>
+  <a href="https://github.com/mateusprogrid/medieval-runner"><img src="./assets/project-medieval-runner.svg" width="410" alt="Medieval Runner: endless runner built for the browser"></a>
 </p>
 
-### Web, Backend & Mobile
+<a id="arcade"></a>
+
+<img src="./assets/title-arcade.svg" height="42" alt="Arcade">
+
+<a href="https://hub.mateusmelo.workers.dev/#inicio">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/arcade-mobile.svg">
+    <img src="./assets/arcade.svg" width="100%" alt="Byte Run, a runner game I built for my portfolio. Click to play in the browser.">
+  </picture>
+</a>
+
+<p align="center"><sub>The Top 5 comes from the live game and refreshes every 6 hours. Click the cabinet to play.</sub></p>
+
+<a id="stack"></a>
+
+<img src="./assets/title-stack.svg" height="42" alt="Tech stack">
 
 <p align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=react,nextjs,nodejs,nestjs,spring,tailwind,flask,django,dart,flutter&amp;theme=dark&amp;perline=5" alt="React, Next.js, Node.js, NestJS, Spring Boot, Tailwind CSS, Flask, Django, Dart and Flutter" />
-  </a>
+  <img src="./assets/stack-languages.svg" width="410" alt="Languages: Python, TypeScript, JavaScript, Java, SQL, Dart">
+  <img src="./assets/stack-frontend.svg" width="410" alt="Frontend: React, Next.js, Tailwind CSS, HTML, CSS">
+  <img src="./assets/stack-backend.svg" width="410" alt="Backend and APIs: Node.js, NestJS, Django, FastAPI, Spring Boot, REST APIs">
+  <img src="./assets/stack-data.svg" width="410" alt="Data and BI: SQL Server, MySQL, PostgreSQL, Snowflake, pandas, Power BI">
+  <img src="./assets/stack-ai-automation.svg" width="410" alt="AI and automation: Gemini, LangChain, scikit-learn, Selenium, Google Apps Script, SAP">
+  <img src="./assets/stack-tools.svg" width="410" alt="Mobile, cloud and tools: Flutter, Git, GitHub Actions, Docker, Cloudflare Workers, Linux">
 </p>
 
-### Data, Automation & Tools
+<a id="stats"></a>
+
+<img src="./assets/title-stats.svg" height="42" alt="GitHub stats">
 
 <p align="center">
-  <img src="https://img.shields.io/badge/MySQL-011356?style=flat-square&amp;logo=mysql&amp;logoColor=16E6FF" alt="MySQL" />
-  <img src="https://img.shields.io/badge/SQL%20Server-011356?style=flat-square&amp;logo=microsoftsqlserver&amp;logoColor=16E6FF" alt="SQL Server" />
-  <img src="https://img.shields.io/badge/Snowflake-011356?style=flat-square&amp;logo=snowflake&amp;logoColor=16E6FF" alt="Snowflake" />
-  <img src="https://img.shields.io/badge/Pandas-011356?style=flat-square&amp;logo=pandas&amp;logoColor=16E6FF" alt="Pandas" />
-  <img src="https://img.shields.io/badge/Selenium-011356?style=flat-square&amp;logo=selenium&amp;logoColor=16E6FF" alt="Selenium" />
-  <img src="https://img.shields.io/badge/Google%20Apps%20Script-011356?style=flat-square&amp;logo=googleappsscript&amp;logoColor=16E6FF" alt="Google Apps Script" />
+  <img src="./assets/activity.svg" width="410" alt="Contribution activity in the last 12 months">
+  <img src="./assets/quest-log.svg" width="410" alt="What I am working on now">
 </p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/SAP-011356?style=flat-square&amp;logo=sap&amp;logoColor=16E6FF" alt="SAP" />
-  <img src="https://img.shields.io/badge/DOMO-011356?style=flat-square&amp;logoColor=16E6FF" alt="DOMO" />
-  <img src="https://img.shields.io/badge/Power%20BI-011356?style=flat-square&amp;logo=powerbi&amp;logoColor=16E6FF" alt="Power BI" />
-  <img src="https://img.shields.io/badge/Armis-011356?style=flat-square&amp;logoColor=16E6FF" alt="Armis" />
-  <img src="https://img.shields.io/badge/AVEVA-011356?style=flat-square&amp;logoColor=16E6FF" alt="AVEVA" />
-  <img src="https://img.shields.io/badge/Git-011356?style=flat-square&amp;logo=git&amp;logoColor=16E6FF" alt="Git" />
-</p>
-
----
-
-## 📊 GitHub Statistics
-
-<p align="center">
-  <img
-    width="100%"
-    src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=mateusprogrid&amp;name=Mateus%20Melo&amp;theme=github_dark&amp;animation=sequence&amp;duration=3&amp;title_color=16E6FF&amp;text_color=FFFFFF&amp;bg_color=011356&amp;border_color=011356&amp;icon_color=16E6FF&amp;chart_color=4801FF"
-    alt="Mateus Melo's GitHub profile details"
-  />
-</p>
-
-### Public activity · Last 12 months
-
-<p align="center">
-  <img
-    width="100%"
-    src="./assets/contribution-activity-overview.svg"
-    alt="Mateus Melo's activity overview for commits, code reviews, issues and pull requests"
-  />
-</p>
-
-<p align="center">
-  <img
-    width="270"
-    src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=mateusprogrid&amp;theme=github_dark&amp;animation=sequence&amp;duration=3&amp;title_color=16E6FF&amp;text_color=FFFFFF&amp;bg_color=011356&amp;border_color=011356&amp;icon_color=16E6FF&amp;chart_color=4801FF"
-    alt="Mateus Melo's GitHub statistics"
-  />
-  <img
-    width="270"
-    src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=mateusprogrid&amp;theme=github_dark&amp;animation=sequence&amp;duration=3&amp;title_color=16E6FF&amp;text_color=FFFFFF&amp;bg_color=011356&amp;border_color=011356&amp;icon_color=16E6FF&amp;chart_color=4801FF"
-    alt="Mateus Melo's top programming languages by repository"
-  />
-  <img
-    width="270"
-    src="https://github-stats-extended.vercel.app/api/top-langs?username=mateusprogrid&amp;layout=compact&amp;langs_count=8&amp;custom_title=Most%20Used%20Languages&amp;hide_border=true&amp;bg_color=011356&amp;title_color=16E6FF&amp;text_color=FFFFFF&amp;icon_color=4801FF"
-    alt="Mateus Melo's most used programming languages"
-  />
-</p>
-
-<p align="center">
-  <sub><b>Top Languages:</b> distribution by repositories · <b>Most Used Languages:</b> distribution by code volume</sub>
-</p>
-
-<p align="center">
-  <img
-    width="315"
-    src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=mateusprogrid&amp;theme=github_dark&amp;utcOffset=-3&amp;animation=sequence&amp;duration=3&amp;title_color=16E6FF&amp;text_color=FFFFFF&amp;bg_color=011356&amp;border_color=011356&amp;icon_color=16E6FF&amp;chart_color=4801FF"
-    alt="Mateus Melo's most productive commit time"
-  />
-  <img
-    width="458"
-    src="https://streak-stats.demolab.com?user=mateusprogrid&amp;hide_border=true&amp;background=011356&amp;stroke=16E6FF&amp;ring=16E6FF&amp;fire=4801FF&amp;currStreakNum=FFFFFF&amp;sideNums=FFFFFF&amp;currStreakLabel=16E6FF&amp;sideLabels=16E6FF&amp;dates=94A3B8"
-    alt="Mateus Melo's GitHub contribution streak"
-  />
-</p>
-
----
-
-## 🐍 Contribution Activity
 
 <p align="center">
   <picture>
-    <source
-      media="(prefers-color-scheme: dark)"
-      srcset="https://mateusprogrid.github.io/mateusprogrid/github-contribution-grid-snake-dark.svg"
-    />
-    <source
-      media="(prefers-color-scheme: light)"
-      srcset="https://mateusprogrid.github.io/mateusprogrid/github-contribution-grid-snake.svg"
-    />
-    <img
-      width="100%"
-      src="https://mateusprogrid.github.io/mateusprogrid/github-contribution-grid-snake.svg"
-      alt="Animated snake moving through Mateus Melo's GitHub contribution grid"
-    />
+    <source media="(prefers-color-scheme: dark)" srcset="https://mateusprogrid.github.io/mateusprogrid/github-contribution-grid-snake-dark.svg">
+    <img width="100%" src="https://mateusprogrid.github.io/mateusprogrid/github-contribution-grid-snake.svg" alt="Snake moving across the contribution grid">
   </picture>
 </p>
 
-<img
-  width="100%"
-  src="https://capsule-render.vercel.app/api?type=waving&amp;color=0:011356,50:4801FF,100:16E6FF&amp;height=85&amp;section=footer"
-  alt=""
-/>
+<a id="guestbook"></a>
+
+<img src="./assets/title-guestbook.svg" height="42" alt="Guestbook">
+
+<a href="https://github.com/mateusprogrid/mateusprogrid/issues/new?title=guestbook%3A%20sign&body=%F0%9F%91%8B%20Click%20%22Create%22%20to%20sign.%20A%20GitHub%20Action%20will%20add%20your%20username%20to%20the%20guestbook%20in%20my%20profile%20README%20and%20close%20this%20issue%20for%20you.">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/guestbook-mobile.svg">
+    <img src="./assets/guestbook.svg" width="100%" alt="Guestbook. Click to sign it.">
+  </picture>
+</a>
+
+<p align="center"><sub>Signing opens a pre-filled issue. You only need to click "Create".</sub></p>
+
+<a href="https://hub.mateusmelo.workers.dev/">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/footer-mobile.svg">
+    <img src="./assets/footer.svg" width="100%" alt="Thanks for visiting. Continue on my portfolio.">
+  </picture>
+</a>
+
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=mateusprogrid&label=VISITORS&color=1b5594&style=flat-square" height="20" alt="Profile visitors">
+  &nbsp;
+  <a href="#top"><img src="./assets/button-top.svg" height="32" alt="Back to top"></a>
+</p>
