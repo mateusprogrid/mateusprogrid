@@ -36,10 +36,11 @@
   alt="Animated illustration of software development"
 />
 
-I'm a **Junior Manufacturing Systems Analyst** at [Colgate-Palmolive](https://www.colgatepalmolive.com.br/). I build applications, integrate manufacturing systems and automate workflows using Python, JavaScript, TypeScript and APIs.
+I'm a **Software Developer & Tech Entrepreneur** based in São Paulo, Brazil. I build applications, automate workflows and connect systems through APIs.
 
-Before joining Colgate, I ran an e-commerce business and connected marketplaces, ERP systems and payment services.
+I ran an e-commerce business where I integrated marketplaces, ERP systems and payment services. Today, I develop applications and automations at [Colgate-Palmolive](https://www.colgatepalmolive.com.br/) using Python, JavaScript and TypeScript.
 
+- 💻 Explore my [projects and case studies](https://hub.mateusmelo.workers.dev/) or browse the [ÁreaPro source code](https://github.com/mateusprogrid/area-pro).
 - 🤖 Exploring LLMs, AI agents and retrieval-augmented generation (RAG)
 - 🎓 Studying Systems Analysis and Development at USCS (expected July 2027)
 
