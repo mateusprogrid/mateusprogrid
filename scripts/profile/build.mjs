@@ -6,7 +6,7 @@
 //   node scripts/profile/build.mjs --offline          no network: saved leaderboard only
 //   node scripts/profile/build.mjs --only guestbook   rebuild some parts only (comma separated)
 //
-// Parts: header, buttons, menu, titles, dialog, projects, arcade, stack, stats, guestbook, footer.
+// Parts: header, buttons, menu, titles, dialog, room, whoami, stack, stats, arcade, guestbook, footer.
 // Fonts are subset with fontTools when it is installed (pip install fonttools brotli).
 
 import { execFileSync } from "node:child_process";
@@ -79,6 +79,7 @@ const unesc = (value) =>
     .replace(/&amp;/g, "&");
 
 const fixed = (value) => Number(value.toFixed(3));
+const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 const pct = (seconds, total) => `${fixed((seconds / total) * 100)}%`;
 
 const rect = (x, y, w, h, fill, extra = "") =>
@@ -194,6 +195,28 @@ const customIcons = {
   linkedin: () =>
     `<rect x="1" y="1" width="22" height="22" rx="3" fill="#0a66c2"/>` +
     `<text x="12" y="18" class="m8" font-size="14" fill="#fff" text-anchor="middle">in</text>`,
+  pipeline: (color) =>
+    rect(1, 8, 6, 8, color) + rect(9, 8, 6, 8, color, ' opacity=".8"') + rect(17, 8, 6, 8, color, ' opacity=".6"') +
+    rect(7, 11, 2, 2, color) + rect(15, 11, 2, 2, color) + rect(3, 3, 18, 2, color, ' opacity=".5"') + rect(3, 19, 18, 2, color, ' opacity=".5"'),
+  llm: (color) =>
+    `<path d="M2 3h20v13H10l-6 5v-5H2z" fill="${color}"/>` +
+    `<path d="M12 6l1.2 2.8L16 10l-2.8 1.2L12 14l-1.2-2.8L8 10l2.8-1.2z" fill="${C.night}"/>`,
+  rag: (color) =>
+    `<path d="M3 2h11l4 4v6h-2V7h-3V4H5v16h6v2H3z" fill="${color}"/>` +
+    rect(7, 9, 6, 2, color, ' opacity=".7"') + rect(7, 13, 4, 2, color, ' opacity=".7"') +
+    `<circle cx="16.5" cy="16.5" r="3.6" stroke="${color}" stroke-width="2.2" fill="none"/>` +
+    `<path d="M19 19l3.5 3.5" stroke="${color}" stroke-width="2.4"/>`,
+  agent: (color) =>
+    rect(11, 1, 2, 4, color) + rect(9, 0, 6, 2, color, ' opacity=".7"') +
+    `<rect x="3" y="5" width="18" height="13" rx="2" fill="${color}"/>` +
+    rect(7, 9, 3, 3, C.night) + rect(14, 9, 3, 3, C.night) + rect(9, 14, 6, 2, C.night) +
+    rect(0, 9, 2, 6, color) + rect(22, 9, 2, 6, color) + rect(7, 19, 10, 4, color, ' opacity=".7"'),
+  cloud: (color) =>
+    `<path d="M6.5 19h11a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 6.6 9.1 5 5 0 0 0 6.5 19z" fill="${color}"/>` +
+    rect(8, 13, 8, 2, C.night) + rect(10, 16, 4, 1, C.night),
+  sheet: (color) =>
+    `<rect x="2" y="3" width="20" height="18" rx="2" fill="${color}"/>` +
+    rect(4, 8, 16, 1.6, C.night) + rect(4, 12.5, 16, 1.6, C.night) + rect(4, 17, 16, 1.6, C.night) + rect(9, 5, 1.6, 15, C.night),
   globe: (color) =>
     `<circle cx="12" cy="12" r="9" stroke="${color}" stroke-width="2.2" fill="none"/>` +
     `<path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" stroke="${color}" stroke-width="1.8" fill="none"/>`,
@@ -288,7 +311,7 @@ function stars(width, height, count, seed, avoid = []) {
     const y = Math.round((random() * height) / 2) * 2;
     if (avoid.some(([ax, ay, aw, ah]) => x > ax && x < ax + aw && y > ay && y < ay + ah)) continue;
     const size = random() > 0.8 ? 4 : 2;
-    const delay = (random() * 2.8).toFixed(2);
+    const delay = (random() * 1.8).toFixed(2);
     const twinkle = random() > 0.55 ? ` class="tw" style="animation-delay:${delay}s"` : "";
     out += rect(x, y, size, size, C.cream, `${twinkle} opacity="${(0.45 + random() * 0.55).toFixed(2)}"`);
     placed += 1;
@@ -590,121 +613,236 @@ async function dialogBanner({ mobile }) {
   return document(width, height, lines.join(" ").replace(/> /g, ""), body, twinkleCss);
 }
 
-// ----------------------------------------------------------- cartridges ---
+// ----------------------------------------------------------------- room ---
+// Byte coding in a small room. The window follows the time of day in São Paulo
+// when the image is built, so it changes during the day.
 
-const sprites = {
-  ruler: {
-    rows: [
-      "W...........",
-      "WW..........",
-      "WYW.........",
-      "WYYW........",
-      "WYYYW.......",
-      "WYY.YW......",
-      "WYY..YW.....",
-      "WYYYYYYW....",
-      "WWWWWWWWW...",
-      "............",
-      "CCCCCCCCCCCC",
-      "C.C.C.C.C.C.",
-    ],
-    palette: { W: C.ink, Y: C.gold, C: "#bfe6ff" },
-  },
-  ship: {
-    rows: [
-      ".....WW.....",
-      ".....WW.....",
-      "....WCCW....",
-      "....WCCW....",
-      "...WWCCWW...",
-      "..WGWCCWGW..",
-      ".WGGWWWWGGW.",
-      "WGGGGWWGGGGW",
-      "WWW.WOOW.WWW",
-      ".....OO.....",
-      "......O.....",
-      "............",
-    ],
-    palette: { W: C.ink, C: C.cyan, G: "#d9d2ff", O: C.orange },
-  },
-  sword: {
-    rows: [
-      "..........WW",
-      ".........WSW",
-      "........WSW.",
-      ".......WSW..",
-      "......WSW...",
-      "..W..WSW....",
-      "..WWWSW.....",
-      "...WGW......",
-      "..WGWWW.....",
-      ".WGW..W.....",
-      "WGW.........",
-      "WW..........",
-    ],
-    palette: { W: C.ink, S: "#e7eef8", G: C.gold },
-  },
-  magnifier: {
-    rows: [
-      "...WWWW.....",
-      "..WCCCCW....",
-      ".WCCLLCCW...",
-      ".WCLCCCCW...",
-      ".WCCCCCCW...",
-      ".WCCCCCCW...",
-      "..WCCCCW....",
-      "...WWWWGG...",
-      ".......GGG..",
-      "........GGG.",
-      ".........GG.",
-      "............",
-    ],
-    palette: { W: C.ink, C: C.cyan, L: "#ffffff", G: C.goldDark },
-  },
+function periodNow() {
+  const forced = option("--period");
+  if (forced) return forced;
+  const hour = Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hour12: false, timeZone: "America/Sao_Paulo" }).format(new Date()));
+  if (hour >= 6 && hour < 11) return "morning";
+  if (hour >= 11 && hour < 17) return "day";
+  if (hour >= 17 && hour < 19) return "sunset";
+  return "night";
+}
+
+const SKIES = {
+  night: { top: "#0b1638", bottom: "#24397a", body: "#f3eeda", bodyX: 150, bodyY: 62, city: "#0c1428", lights: true },
+  morning: { top: "#7cc4f5", bottom: "#ffe3b0", body: "#ffd166", bodyX: 70, bodyY: 118, city: "#5a6f96", lights: false },
+  day: { top: "#3f97e0", bottom: "#a8dcff", body: "#ffd166", bodyX: 150, bodyY: 62, city: "#4f6a95", lights: false },
+  sunset: { top: "#ff9f5a", bottom: "#ff8fb1", body: "#ffd166", bodyX: 66, bodyY: 126, city: "#3a2a5a", lights: true },
 };
 
-async function cartridge(project, index) {
-  const width = 410;
-  const height = 246;
-  const { body: bodyColor, accent, dark } = project.colors;
-  let body = pixelBox(0, 0, width, height, bodyColor, { border: C.night, bw: 4, p: 10 });
-  for (let i = 0; i < 9; i += 1) body += rect(150 + i * 12, 10, 6, 18, dark);
-  body += rect(14, 14, 120, 6, dark) + rect(width - 134, 14, 120, 6, dark);
-  // power LED
-  body += rect(width - 34, 12, 10, 10, C.night) + rect(width - 32, 14, 6, 6, "#7dffa8", ` class="led" style="animation-delay:${index * 0.35}s"`);
-  const lx = 20;
-  const ly = 38;
-  const lw = width - 40;
-  const lh = 168;
-  body += pixelBox(lx, ly, lw, lh, C.cream, { p: 4 });
-  body += chamfer(lx, ly, lw, 46, accent, 4) + rect(lx, ly + 42, lw, 4, dark, ' opacity=".35"');
-  body += text(lx + 16, ly + 30, project.title, "ps", 14, "#ffffff");
-  if (project.acute !== undefined) {
-    const ax = lx + 16 + project.acute * 14 + 6;
-    body += rect(ax + 2, ly + 9, 3, 3, "#ffffff") + rect(ax, ly + 12, 3, 2, "#ffffff");
+const CAT = [
+  "..........OO.",
+  ".........OGGO",
+  "..OOOOOOOGKGO",
+  ".OGGGGGGGGGGO",
+  "OGGGLGGGGGGO.",
+  "OGGGGGGGGGO..",
+  ".OOOOOOOOO...",
+];
+
+const PLANT = ["..L.L..", ".LLLLL.", "LL.L.LL", ".LLLLL.", "..LLL..", "...L...", ".PPPPP.", ".PPPPP.", "..PPP.."];
+
+async function room() {
+  const W = 480;
+  const H = 360;
+  const period = periodNow();
+  const sky = SKIES[period];
+  let css =
+    twinkleCss +
+    "@keyframes code{from{transform:translateY(0)}to{transform:translateY(-120px)}}.code{animation:code 7s linear infinite}" +
+    "@keyframes tapa{0%,49.9%{transform:translateY(0)}50%,100%{transform:translateY(-4px)}}.tapa{animation:tapa .3s infinite}" +
+    "@keyframes tapb{0%,49.9%{transform:translateY(-4px)}50%,100%{transform:translateY(0)}}.tapb{animation:tapb .3s infinite}" +
+    "@keyframes steam{0%{opacity:0;transform:translateY(4px)}30%{opacity:.8}100%{opacity:0;transform:translateY(-14px)}}.steam{animation:steam 1.8s ease-out infinite;opacity:0}" +
+    "@keyframes zz{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(10px,-22px)}}.zz{animation:zz 2.6s ease-out infinite;opacity:0}" +
+    "@keyframes skyline{from{transform:translateX(0)}to{transform:translateX(-26px)}}.sky{animation:skyline 30s ease-in-out infinite alternate}";
+  let body = `<defs><linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky.top}"/><stop offset="1" stop-color="${sky.bottom}"/></linearGradient></defs>`;
+
+  // wall and floor
+  body += rect(0, 0, W, H, "#1b2a4a");
+  for (let y = 12; y < 290; y += 24) for (let x = (y / 24) % 2 ? 0 : 12; x < W; x += 24) body += rect(x, y, 4, 4, "#22345a");
+  body += rect(0, 290, W, 6, "#5c3d2a") + rect(0, 296, W, H - 296, "#4a3122");
+  for (let y = 312; y < H; y += 18) body += rect(0, y, W, 2, "#3b2619");
+  body += chamfer(150, 318, 210, 30, "#7a2f4a", 6) + chamfer(160, 322, 190, 22, "#9c3d5f", 4);
+
+  // window
+  body += rect(34, 38, 156, 124, "#c9b38a") + rect(40, 44, 144, 112, "url(#win)");
+  if (period === "night" || period === "sunset") body += stars(144, 60, 12, 5).replace(/x="(\d+)" y="(\d+)"/g, (m, x, y) => `x="${Number(x) + 40}" y="${Number(y) + 44}"`);
+  body += chamfer(sky.bodyX - 10, sky.bodyY - 10, 20, 20, sky.body, 4);
+  if (period === "night") body += chamfer(sky.bodyX - 4, sky.bodyY - 12, 18, 18, sky.top, 4);
+  if (period !== "night") body += `<g class="cloud" opacity=".85">${sprite(52, 60, 3, cloudRows, { X: "#ffffff" })}</g>`;
+  const random = seeded(42);
+  let city = "";
+  for (let x = 40; x < 184 + 26; x += 14) {
+    const h = 18 + Math.round(random() * 34);
+    city += rect(x, 156 - h, 12, h, sky.city);
+    if (sky.lights) {
+      for (let wy = 156 - h + 4; wy < 152; wy += 7) {
+        for (let wx = x + 2; wx < x + 10; wx += 5) {
+          if (random() > 0.55) city += rect(wx, wy, 2, 3, C.gold, random() > 0.7 ? ` class="tw" style="animation-delay:${(random() * 1.8).toFixed(2)}s"` : "");
+        }
+      }
+    }
   }
-  const art = sprites[project.sprite];
-  body += pixelBox(lx + lw - 62, ly + 54, 50, 50, "#ffffff", { border: C.ink, bw: 2, p: 3 });
-  body += `<g class="hover" style="animation-delay:${index * 0.4}s">${sprite(lx + lw - 61, ly + 55, 4, art.rows, art.palette)}</g>`;
-  project.tagline.forEach((line, i) => {
-    body += text(lx + 16, ly + 70 + i * 19, line, "m6", 13.5, "#2a3954");
+  body += `<clipPath id="pane"><rect x="40" y="44" width="144" height="112"/></clipPath><g clip-path="url(#pane)"><g class="sky">${city}</g></g>`;
+  body += rect(109, 44, 6, 112, "#c9b38a") + rect(40, 97, 144, 5, "#c9b38a") + rect(30, 160, 164, 6, "#a8916a");
+
+  // poster and shelf
+  body += pixelBox(232, 46, 70, 78, "#163e73", { border: C.night, bw: 3, p: 3 });
+  body += byteHead(243, 58, 3) + text(267, 112, "RUN", "ps", 9, C.gold, "middle");
+  body += rect(330, 90, 126, 6, "#6f4a2c") + rect(330, 96, 126, 3, "#3b2619");
+  [[336, 58, 10, C.cyan], [348, 64, 9, C.gold], [359, 54, 10, C.lilac], [371, 66, 8, C.mint], [381, 60, 6, C.pink]].forEach(([x, y, w, c]) => {
+    body += rect(x, y, w, 90 - y, c) + rect(x, y + 4, w, 2, C.night, ' opacity=".35"');
   });
-  let tx = lx + 16;
-  project.tags.forEach((tag) => {
-    const tw = Math.round(measure(tag, "m8", 10.5) + 18);
-    body += pixelBox(tx, ly + 116, tw, 22, "#e3dcc3", { p: 2 });
-    body += text(tx + tw / 2, ly + 131, tag, "m8", 10.5, C.ink, "middle");
-    tx += tw + 6;
+  body += sprite(412, 56, 4, PLANT.slice(0, 6), { L: "#5fae3c" }) + sprite(412, 80, 4, PLANT.slice(6).map((r) => r), { P: "#b9781a" }).replace(/y="(\d+)"/g, (m, y) => `y="${Number(y) - 2}"`);
+
+  // floor plant and sleeping cat
+  body += sprite(16, 226, 6, PLANT, { L: "#4f9a4a", P: "#b9781a" });
+  body += sprite(196, 292, 4, CAT, { O: "#2a3954", G: "#9fb0c9", K: "#2a3954", L: "#c3cddd" });
+  body += `<g class="zz">${text(250, 290, "z", "ps", 10, C.cream)}</g><g class="zz" style="animation-delay:1.3s">${text(258, 280, "z", "ps", 8, C.cream)}</g>`;
+
+  // Byte behind the desk
+  const mascot = byte(304, 160, 4, "idle");
+  body += mascot.svg;
+  css += mascot.css;
+
+  // desk
+  body += rect(104, 232, 342, 12, "#6f4a2c") + rect(104, 244, 342, 4, "#4a3122");
+  body += rect(118, 248, 12, 48, "#4a3122") + rect(420, 248, 12, 48, "#4a3122") + rect(340, 248, 80, 34, "#5c3d2a") + rect(374, 262, 12, 4, C.gold);
+
+  // monitor with scrolling code
+  body += rect(178, 214, 16, 18, "#0a1322") + rect(162, 228, 48, 4, "#0a1322");
+  body += pixelBox(126, 128, 122, 90, "#0a1322", { p: 4 });
+  body += rect(132, 134, 110, 78, "#0d1a2e");
+  const colors = [C.mint, C.cyan, C.gold, C.pink, C.lilac, C.cream];
+  const codeRandom = seeded(7);
+  let lines = "";
+  for (let i = 0; i < 20; i += 1) {
+    const indent = [0, 8, 16, 8][i % 4];
+    let x = 138 + indent;
+    const parts = 1 + Math.floor(codeRandom() * 3);
+    for (let k = 0; k < parts; k += 1) {
+      const w = 10 + Math.round(codeRandom() * 26);
+      if (x + w > 236) break;
+      lines += rect(x, 140 + i * 12, w, 4, colors[Math.floor(codeRandom() * colors.length)]);
+      x += w + 6;
+    }
+  }
+  body += `<clipPath id="screen"><rect x="132" y="134" width="110" height="78"/></clipPath><g clip-path="url(#screen)"><g class="code">${lines}<g transform="translate(0 120)">${lines}</g></g></g>`;
+  body += rect(232, 204, 6, 4, C.mint, ' class="blink"');
+
+  // keyboard, hands, mug and lamp
+  body += rect(288, 224, 92, 8, "#0f1a2d");
+  for (let x = 292; x < 376; x += 8) body += rect(x, 226, 4, 2, "#2b4366");
+  body += `<g class="tapa">${rect(300, 216, 12, 10, BYTE_COLORS.O)}${rect(302, 218, 8, 6, BYTE_COLORS.G)}</g>`;
+  body += `<g class="tapb">${rect(356, 216, 12, 10, BYTE_COLORS.O)}${rect(358, 218, 8, 6, BYTE_COLORS.G)}</g>`;
+  body += rect(258, 212, 20, 20, "#f3eeda") + rect(260, 214, 16, 4, "#6b3f1d") + rect(278, 216, 6, 3, "#f3eeda") + rect(281, 216, 3, 10, "#f3eeda") + rect(278, 223, 6, 3, "#f3eeda");
+  body += `<g class="steam">${rect(262, 204, 3, 3, C.cream)}${rect(265, 200, 3, 3, C.cream)}</g><g class="steam" style="animation-delay:.9s">${rect(270, 204, 3, 3, C.cream)}${rect(273, 200, 3, 3, C.cream)}</g>`;
+  const lampOn = period === "night" || period === "sunset";
+  if (lampOn) body += `<polygon points="400,186 428,186 446,232 382,232" fill="${C.gold}" opacity=".16"/>`;
+  body += rect(408, 228, 20, 4, "#0a1322") + rect(416, 196, 4, 32, "#0a1322") + rect(402, 180, 30, 8, lampOn ? C.gold : "#8794ad") + rect(406, 188, 22, 4, lampOn ? "#fff3c4" : "#5b6b8c");
+
+  const when = { night: "at night", morning: "in the morning", day: "during the day", sunset: "at sunset" }[period];
+  return document(W, H, `Pixel art of Byte, the robot from my portfolio, coding ${when} in a small room in São Paulo.`, body, css);
+}
+
+// ------------------------------------------------------------- terminal ---
+// A neofetch-style card with the main stack and contacts.
+
+async function terminal({ mobile }) {
+  const w = content.whoami;
+  const rows = [
+    { title: "mateus@github" },
+    { rule: true },
+    ...w.info,
+    { section: "Contact" },
+    ...w.contact,
+  ];
+  const W = mobile ? 600 : 1000;
+  const keySize = mobile ? 12 : 10;
+  const valueSize = mobile ? 18 : 15;
+  const step = mobile ? 31 : 24;
+  const artScale = mobile ? 5 : 8;
+  const artW = 16 * artScale;
+  const artH = 21 * artScale;
+  const keyCols = mobile ? 13 : 12;
+  const widest = Math.max(...rows.filter((r) => r.value).map((r) => measure(r.value, "m8", valueSize)));
+  // On wide screens the logo and the list are centred together.
+  const artX = mobile ? 26 : Math.round((W - (artW + 56 + keyCols * keySize + widest)) / 2);
+  const artY = mobile ? 96 : 100;
+  const listX = mobile ? 26 : artX + artW + 56;
+  const listY = mobile ? 92 + artH + 40 : 104;
+  const valueX = listX + keyCols * keySize;
+  const H = listY + rows.length * step + (mobile ? 92 : 78);
+
+  let css =
+    "@keyframes reveal{from{opacity:0}to{opacity:1}}" +
+    "@keyframes blink{50%{opacity:0}}.blink{animation:blink 1.05s steps(1,end) infinite}";
+  let body = pixelBox(0, 0, W, H, "#0a111f", { border: C.line, bw: 3, p: 6 });
+  body += rect(3, 3, W - 6, 34, "#15233b") + rect(3, 37, W - 6, 2, C.line);
+  [C.pink, C.gold, C.mint].forEach((c, i) => {
+    body += rect(18 + i * 20, 14, 12, 12, c);
   });
-  body += text(lx + 16, ly + 158, project.status, "ps", 8, dark);
-  body += text(24, height - 18, project.cta, "ps", 9, "#ffffff");
-  body += `<g class="nudge">${arrowRight(24 + project.cta.length * 9 + 6, height - 27, 2, C.gold)}</g>`;
-  body += rect(width - 64, height - 26, 40, 8, dark) + rect(width - 60, height - 24, 32, 4, accent);
-  const css =
-    "@keyframes led{0%,70%{opacity:1}71%,100%{opacity:.25}}.led{animation:led 1.6s steps(1,end) infinite}" +
-    "@keyframes hover{0%,49.9%{transform:translateY(0)}50%,100%{transform:translateY(-2px)}}.hover{animation:hover 1.4s infinite}" +
-    "@keyframes nudge{0%,49.9%{transform:translateX(0)}50%,100%{transform:translateX(3px)}}.nudge{animation:nudge .7s infinite}";
-  return document(width, height, `${project.title}: ${project.tagline.join(" ")}`, body, css);
+  body += text(W / 2, 25, "mateus@github: ~", "ps", 9, C.muted, "middle");
+
+  // prompt and the typed command
+  const promptY = 70;
+  const prompt = "mateus@github:~$";
+  const pSize = mobile ? 12 : 11;
+  body += text(26, promptY, prompt, "ps", pSize, C.mint);
+  const cmdX = 26 + measure(prompt, "ps", pSize) + pSize;
+  body += `<clipPath id="cmd"><rect x="${cmdX}" y="${promptY - pSize - 2}" width="0" height="${pSize + 6}"><animate attributeName="width" values="0;${8 * pSize}" dur=".8s" begin=".3s" fill="freeze" calcMode="discrete" keyTimes="0;1"/></rect></clipPath>`;
+  let typed = "";
+  "neofetch".split("").forEach((ch, i) => {
+    typed += `<set attributeName="width" to="${(i + 1) * pSize}" begin="${(0.3 + i * 0.1).toFixed(2)}s" fill="freeze"/>`;
+  });
+  body = body.replace(`<animate attributeName="width" values="0;${8 * pSize}" dur=".8s" begin=".3s" fill="freeze" calcMode="discrete" keyTimes="0;1"/>`, typed);
+  body += `<g clip-path="url(#cmd)">${text(cmdX, promptY, "neofetch", "ps", pSize, C.cream)}</g>`;
+
+  // Chrome does not start CSS animations delayed by more than about 2 s inside <img>, so all of this finishes before that.
+  const start = 0.9;
+  const reveal = (i) => ` style="animation:reveal .01s step-end ${(start + i * 0.05).toFixed(2)}s both"`;
+
+  // Byte as the logo
+  const logo = byte(artX, artY, artScale, "idle");
+  css += logo.css;
+  body += `<g${reveal(0)}>${logo.svg}</g>`;
+
+  rows.forEach((row, i) => {
+    const y = listY + i * step;
+    let line = "";
+    if (row.title) {
+      line = text(listX, y, row.title, "ps", keySize + 2, C.gold);
+    } else if (row.rule) {
+      line = rect(listX, y - keySize / 2, measure("mateus@github", "ps", keySize + 2), 2, C.dim);
+    } else if (row.section) {
+      line = rect(listX, y - keySize / 2, 18, 2, C.dim) + text(listX + 26, y, row.section, "ps", keySize, C.muted) + rect(listX + 34 + measure(row.section, "ps", keySize), y - keySize / 2, 18, 2, C.dim);
+    } else {
+      line = text(listX, y, row.key, "ps", keySize, C.cyan);
+      const dotsFrom = listX + measure(row.key, "ps", keySize) + 8;
+      for (let x = dotsFrom; x < valueX - 10; x += 8) line += rect(x, y - 2, 2, 2, C.dim);
+      // Long values get a smaller size instead of being cut.
+      const maxW = W - valueX - 22;
+      const size = Math.min(valueSize, Math.floor((maxW / measure(row.value, "m8", 1)) * 10) / 10);
+      line += text(valueX, y, row.value, "m8", size, C.text);
+    }
+    body += `<g${reveal(i + 1)}>${line}</g>`;
+  });
+
+  // neofetch colour blocks and the cursor
+  const blocksY = listY + rows.length * step - (mobile ? 6 : 8);
+  const palette = ["#2b4366", C.pink, C.mint, C.gold, C.cyan, C.lilac, C.orange, C.cream];
+  palette.forEach((c, i) => {
+    body += `<g${reveal(rows.length + 1)}>${rect(listX + i * (mobile ? 30 : 26), blocksY, mobile ? 30 : 26, mobile ? 18 : 14, c)}</g>`;
+  });
+  const endY = H - (mobile ? 34 : 26);
+  body += `<g${reveal(rows.length + 2)}>${text(26, endY, prompt, "ps", pSize, C.mint)}${rect(cmdX, endY - pSize, Math.round(pSize * 0.7), pSize, C.gold, ' class="blink"')}</g>`;
+
+  const label = `Terminal running neofetch: ${rows.filter((r) => r.key).map((r) => `${r.key}: ${r.value}`).join("; ")}.`;
+  return document(W, H, label, body, css);
 }
 
 // ------------------------------------------------------------ inventory ---
@@ -725,7 +863,9 @@ async function inventory(group) {
     body += `<g class="pop" style="animation-delay:${(0.15 + i * 0.09).toFixed(2)}s">`;
     body += pixelBox(x, y, slot, slot, C.slot, { border: "#25395a", bw: 2, p: 3 });
     body += icon(item.icon, x + 13, y + 13, 28, item.color);
-    body += text(x + slot / 2, y + slot + 20, item.label, "m6", 10.5, C.muted, "middle");
+    // Long names get a smaller size so they never touch the next label.
+    const labelSize = Math.min(10.5, Math.floor(((pitch - 5) / measure(item.label, "m6", 1)) * 10) / 10);
+    body += text(x + slot / 2, y + slot + 20, item.label, "m6", labelSize, C.muted, "middle");
     body += "</g>";
   });
   const css =
@@ -743,20 +883,43 @@ async function loadStats() {
   const token = process.env.GITHUB_TOKEN;
   if (!token) throw new Error("Set GITHUB_TOKEN or pass --data <file>.");
   const login = process.env.GITHUB_USERNAME || "mateusprogrid";
-  const query = `query($login:String!){user(login:$login){
-    repositories(privacy:PUBLIC,ownerAffiliations:OWNER,isFork:false){totalCount}
-    contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}`;
-  const response = await fetch("https://api.github.com/graphql", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "User-Agent": `${login}-profile` },
-    body: JSON.stringify({ query, variables: { login } }),
-  });
-  if (!response.ok) throw new Error(`GitHub GraphQL request failed with HTTP ${response.status}.`);
-  const json = await response.json();
-  if (json.errors) throw new Error(json.errors.map((e) => e.message).join("; "));
-  const user = json.data.user;
+  const graphql = async (query) => {
+    const response = await fetch("https://api.github.com/graphql", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "User-Agent": `${login}-profile` },
+      body: JSON.stringify({ query, variables: { login } }),
+    });
+    if (!response.ok) throw new Error(`GitHub GraphQL request failed with HTTP ${response.status}.`);
+    const json = await response.json();
+    if (json.errors) throw new Error(json.errors.map((e) => e.message).join("; "));
+    return json.data.user;
+  };
+
+  const user = await graphql(`query($login:String!){user(login:$login){
+    createdAt
+    pullRequests{totalCount}
+    issues{totalCount}
+    repositories(privacy:PUBLIC,ownerAffiliations:OWNER,isFork:false,first:100){totalCount nodes{stargazerCount}}
+    contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}`);
+
+  // Commit totals come one year at a time.
+  const nowIso = new Date().toISOString();
+  const years = [];
+  for (let y = new Date(user.createdAt).getUTCFullYear(); y <= new Date().getUTCFullYear(); y += 1) years.push(y);
+  const yearly = await graphql(`query($login:String!){user(login:$login){${years
+    .map((y) => {
+      const to = `${y}-12-31T23:59:59Z` < nowIso ? `${y}-12-31T23:59:59Z` : nowIso;
+      return `y${y}:contributionsCollection(from:"${y}-01-01T00:00:00Z",to:"${to}"){totalCommitContributions}`;
+    })
+    .join(" ")}}}`);
+
   return {
+    createdAt: user.createdAt,
     publicRepos: user.repositories.totalCount,
+    stars: user.repositories.nodes.reduce((sum, repo) => sum + repo.stargazerCount, 0),
+    pullRequests: user.pullRequests.totalCount,
+    issues: user.issues.totalCount,
+    totalCommits: years.reduce((sum, y) => sum + yearly[`y${y}`].totalCommitContributions, 0),
     calendar: user.contributionsCollection.contributionCalendar.weeks
       .flatMap((week) => week.contributionDays)
       .map((day) => [day.date, day.contributionCount]),
@@ -835,29 +998,58 @@ async function activityCard(stats) {
   return document(width, height, `${total} contributions in the last 12 months`, body, css);
 }
 
-async function questLog() {
+const STAT_ICONS = {
+  commit: { rows: ["........", "........", "..CCCC..", "CCC..CCC", "CCC..CCC", "..CCCC..", "........", "........"], palette: { C: C.cyan } },
+  pr: { rows: [".....L..", "LLLLLLL.", ".....L..", "........", "..L.....", ".LLLLLLL", "..L.....", "........"], palette: { L: C.mint } },
+  issue: { rows: ["..GGGG..", ".G....G.", "G......G", "G..GG..G", "G..GG..G", "G......G", ".G....G.", "..GGGG.."], palette: { G: C.lilac } },
+  star: { rows: ["...YY...", "...YY...", "YYYYYYYY", ".YYYYYY.", "..YYYY..", ".YYYYYY.", ".YY..YY.", "YY....YY"], palette: { Y: C.gold } },
+  flame: { rows: ["...O....", "...OO...", "..OOO.O.", ".OOYOOO.", ".OYYYOO.", "OOYYYYOO", "OOYYYYOO", ".OOOOOO."], palette: { O: C.orange, Y: C.gold } },
+  calendar: { rows: [".P..P...", "PPPPPPPP", "P......P", "P.P.P..P", "P......P", "P.P.P..P", "PPPPPPPP", "........"], palette: { P: C.pink } },
+};
+
+function currentStreak(days) {
+  let i = days.length - 1;
+  if (i >= 0 && days[i][1] === 0) i -= 1;
+  let streak = 0;
+  while (i >= 0 && days[i][1] > 0) {
+    streak += 1;
+    i -= 1;
+  }
+  return streak;
+}
+
+async function statsCard(stats) {
   const width = 410;
   const height = 250;
+  const days = stats.calendar.slice().sort((a, b) => a[0].localeCompare(b[0]));
+  const created = new Date(stats.createdAt);
+  const since = `${MONTHS[created.getUTCMonth()]} ${created.getUTCFullYear()}`;
+  const cells = [
+    { icon: "commit", value: stats.totalCommits, label: "total commits" },
+    { icon: "pr", value: stats.pullRequests, label: "pull requests" },
+    { icon: "issue", value: stats.issues, label: "issues opened" },
+    { icon: "star", value: stats.stars, label: "stars earned" },
+    { icon: "flame", value: currentStreak(days), label: "current streak (days)" },
+    { icon: "calendar", text: since, label: "on GitHub since" },
+  ];
   let body = pixelBox(0, 0, width, height, C.panel, { border: C.line, bw: 3, p: 6 });
-  body += rect(16, 18, 10, 10, C.mint) + text(34, 28, "QUEST LOG", "ps", 11, C.mint);
-  body += text(width - 16, 28, "NOW BUILDING", "ps", 8, C.muted, "end");
+  body += rect(16, 18, 10, 10, C.cyan) + text(34, 28, "GITHUB STATS", "ps", 11, C.cyan);
+  body += text(width - 16, 28, "UPDATES EVERY 6H", "ps", 8, C.muted, "end");
+  body += rect(width - 30 - measure("UPDATES EVERY 6H", "ps", 8), 21, 6, 6, C.mint, ' class="live"');
   body += rect(16, 40, width - 32, 2, C.line);
-  content.quests.forEach((quest, i) => {
-    const y = 58 + i * 47;
-    body += `<g class="slide" style="animation-delay:${(0.2 + i * 0.12).toFixed(2)}s">`;
-    body += pixelBox(16, y, 54, 18, quest.color, { p: 2 });
-    body += text(43, y + 13, quest.kind, "ps", 7, C.ink, "middle");
-    body += text(80, y + 13, quest.title, "m8", 13.5, C.text);
-    body += text(80, y + 32, quest.detail, "m6", 11.5, C.muted);
-    const statusClass = quest.status === "IN PROGRESS" ? ' class="pulse"' : "";
-    body += `<g${statusClass}>${text(width - 16, y + 13, quest.status, "ps", 7, quest.color, "end")}</g>`;
-    body += "</g>";
+  const cellW = 181;
+  cells.forEach((cell, i) => {
+    const x = 16 + (i % 2) * (cellW + 16);
+    const y = 54 + Math.floor(i / 2) * 64;
+    body += pixelBox(x, y, cellW, 56, C.slot, { border: "#25395a", bw: 2, p: 3 });
+    const art = STAT_ICONS[cell.icon];
+    body += sprite(x + 12, y + 16, 3, art.rows, art.palette);
+    if (cell.text) body += text(x + 48, y + 28, cell.text, "ps", 12, C.white);
+    else body += countUp(x + 48, y + 29, cell.value, "ps", 15, C.white, "start", { steps: Math.min(10, Math.max(cell.value, 1)), delay: 0.2 + i * 0.05 });
+    body += text(x + 48, y + 46, cell.label, "m6", 11, C.muted);
   });
-  const css =
-    "@keyframes slide{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}" +
-    ".slide{animation:slide .45s ease-out both}" +
-    "@keyframes pulse{0%,60%{opacity:1}61%,100%{opacity:.35}}.pulse{animation:pulse 1.4s steps(1,end) infinite}";
-  return document(width, height, "Quest log: what I am working on", body, css);
+  const title = `GitHub stats: ${cells.map((c) => `${c.text ?? c.value} ${c.label}`).join(", ")}`;
+  return document(width, height, title, body, countCss + "@keyframes live{0%,60%{opacity:1}61%,100%{opacity:.2}}.live{animation:live 1.4s steps(1,end) infinite}");
 }
 
 // --------------------------------------------------------------- arcade ---
@@ -1185,7 +1377,6 @@ function identicon(seed, x, y, cell) {
   return out;
 }
 
-const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 const shortDate = (iso) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(8, 10)}`;
 
 async function loadGuestbook() {
@@ -1249,7 +1440,7 @@ async function guestbook({ mobile, book }) {
   const by = z.btnY;
   body += pixelBox(bx, by, bw, z.btnH, C.gold, { border: "#7a4a0c", bw: 3, p: 4, shadow: C.goldDark });
   body += rect(bx + 7, by + 6, bw - 14, 3, "#fff3c4", ' opacity=".7"');
-  const glint = shine("gshine", bx + 3, by + 3, bw - 6, z.btnH - 10, { delay: 2, period: 5.5 });
+  const glint = shine("gshine", bx + 3, by + 3, bw - 6, z.btnH - 10, { delay: 1.6, period: 5.5 });
   body += glint.svg;
   const label = "SIGN THE GUESTBOOK";
   const s = mobile ? 4 : 3;
@@ -1325,18 +1516,21 @@ if (wants("dialog")) {
   files["dialog.svg"] = await dialogBanner({ mobile: false });
   files["dialog-mobile.svg"] = await dialogBanner({ mobile: true });
 }
-if (wants("projects")) {
-  for (const [i, p] of content.projects.entries()) files[`project-${p.slug}.svg`] = await cartridge(p, i);
-}
+if (wants("room")) files["room.svg"] = await room();
 if (wants("arcade")) {
   const board = await loadLeaderboard();
   files["arcade.svg"] = await arcade({ mobile: false, board });
   files["arcade-mobile.svg"] = await arcade({ mobile: true, board });
 }
 if (wants("stack")) for (const g of content.stack) files[`stack-${g.slug}.svg`] = await inventory(g);
+if (wants("whoami")) {
+  files["whoami.svg"] = await terminal({ mobile: false });
+  files["whoami-mobile.svg"] = await terminal({ mobile: true });
+}
 if (wants("stats")) {
-  files["activity.svg"] = await activityCard(await loadStats());
-  files["quest-log.svg"] = await questLog();
+  const stats = await loadStats();
+  files["activity.svg"] = await activityCard(stats);
+  files["github-stats.svg"] = await statsCard(stats);
 }
 if (wants("guestbook")) {
   const book = await loadGuestbook();
