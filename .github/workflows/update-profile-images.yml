@@ -34,7 +34,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install font tools
-        run: pip install fonttools brotli
+        run: pip install fonttools==4.67.0 brotli==1.2.1
 
       - name: Build images
         run: node scripts/profile/build.mjs
