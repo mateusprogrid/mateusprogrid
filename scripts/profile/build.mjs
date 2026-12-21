@@ -746,7 +746,8 @@ async function room() {
   body += rect(408, 228, 20, 4, "#0a1322") + rect(416, 196, 4, 32, "#0a1322") + rect(402, 180, 30, 8, lampOn ? C.gold : "#8794ad") + rect(406, 188, 22, 4, lampOn ? "#fff3c4" : "#5b6b8c");
 
   const when = { night: "at night", morning: "in the morning", day: "during the day", sunset: "at sunset" }[period];
-  return document(W, H, `Pixel art of Byte, the robot from my portfolio, coding ${when} in a small room in São Paulo.`, body, css);
+  // Transparent strip at the bottom: GitHub ignores <br clear>, so this keeps the next block from touching the image.
+  return document(W, H + 40, `Pixel art of Byte, the robot from my portfolio, coding ${when} in a small room in São Paulo.`, body, css);
 }
 
 // ------------------------------------------------------------- terminal ---
