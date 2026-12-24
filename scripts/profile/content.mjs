@@ -67,7 +67,7 @@ export default {
     ],
     contact: [
       { key: "Email", value: "mateusmelo.info@gmail.com" },
-      { key: "LinkedIn", value: "in/mateus-melo-746818364" },
+      { key: "LinkedIn", value: "in/mateus-melo1" },
       { key: "Portfolio", value: "hub.mateusmelo.workers.dev" },
     ],
   },
