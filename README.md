@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://hub.mateusmelo.workers.dev/#inicio"><img src="./assets/button-play.svg" height="46" alt="Play Byte Run"></a>
   <a href="https://hub.mateusmelo.workers.dev/"><img src="./assets/button-portfolio.svg" height="46" alt="Portfolio"></a>
-  <a href="https://www.linkedin.com/in/mateus-melo-746818364/"><img src="./assets/button-linkedin.svg" height="46" alt="LinkedIn"></a>
+  <a href="https://www.linkedin.com/in/mateus-melo1/"><img src="./assets/button-linkedin.svg" height="46" alt="LinkedIn"></a>
   <a href="mailto:mateusmelo.info@gmail.com"><img src="./assets/button-email.svg" height="46" alt="Email"></a>
 </p>
 
@@ -66,7 +66,7 @@ Through my own business. From 2024 to 2025 I ran the multichannel e-commerce of 
 <summary><b>📬 How can I reach you?</b></summary>
 <br>
 
-The best way is [LinkedIn](https://www.linkedin.com/in/mateus-melo-746818364/) or [email](mailto:mateusmelo.info@gmail.com). I'm always happy to talk about automation, data, AI and software.
+The best way is [LinkedIn](https://www.linkedin.com/in/mateus-melo1/) or [email](mailto:mateusmelo.info@gmail.com). I'm always happy to talk about automation, data, AI and software.
 
 </details>
 
